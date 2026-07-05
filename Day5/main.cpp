@@ -75,7 +75,7 @@ int main()
 
     cout << "Anzahl Treffer: " << count << endl;
 */
-
+/*
     long long count = 0;
 
     for (long long i = MinRange; i <= MaxRamge; i++)
@@ -91,9 +91,24 @@ int main()
         }
     }
     cout << "Anzahl Zahlen die in einem Bereich liegen: " << count << endl;
+*/
+
+    vector<InRange::Range> mergedRanges = ir.mergeRanges();
+
+    long long summe = 0;
+
+    for (const auto& r : mergedRanges)
+    {
+        long long laenge = r.max - r.min + 1;
+
+        cout << "[" << r.min << ", " << r.max << "] -> "
+            << laenge << endl;
+
+        summe += laenge;
+    }
+
+    cout << "Gesamte Laenge: " << summe << endl;
+
     system("pause");
     return 0;
 }
-
-
-//976 was to high

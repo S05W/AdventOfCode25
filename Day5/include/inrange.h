@@ -5,25 +5,21 @@
 
 class InRange
 {
-private:
-
+public:
     struct Range
     {
         long long min;
         long long max;
     };
 
+private:
     std::vector<Range> ranges;
 
 public:
-
-    InRange();
-
     void addRange(long long min, long long max);
+    bool isInRange(long long value) const;
 
-    bool isInRange(long long value);
-
-    size_t size() const;
+    std::vector<Range> mergeRanges() const;
 };
 
-#endif // INRANGE_H
+#endif
